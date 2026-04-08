@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model GameSession {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  board       String
+  status      String
+  boardSize   Int      @default(15)
+  currentTurn Int
+  winner      Int?
+  blackPlayer String
+  whitePlayer String?
+  moves       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PlayerProfile {
+  id            String   @id @default(cuid())
+  playerToken   String   @unique
+  displayName   String?
+  rating        Float    @default(1500)
+  rd            Float    @default(350)
+  matches       Int      @default(0)
+  wins          Int      @default(0)
+  losses        Int      @default(0)
+  draws         Int      @default(0)
+  lastPlayedAt  DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

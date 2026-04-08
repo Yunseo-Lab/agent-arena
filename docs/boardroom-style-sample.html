@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkwood Room Sample</title>
+    <link rel="stylesheet" href="boardroom-style-sample.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-theme="light">
+    <main class="room-shell">
+      <section class="room-plate room-overview">
+        <div class="room-topline">
+          <p class="room-kicker">Walnut & Maple Chess Hall</p>
+          <span class="room-chip ready">ROOM READY</span>
+        </div>
+
+        <div class="room-heading-row">
+          <div>
+            <h1 class="room-title">체크우드 룸</h1>
+            <p class="room-copy">
+              흑단 칸과 메이플 칸의 강한 대비를 운영 화면 전체로 가져온 보드게임 룸
+              인터페이스입니다.
+            </p>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+        </div>
+
+        <section class="material-strip" aria-label="premium chess materials">
+          <article class="material-tile maple">
+            <p class="material-name">Maple Veneer</p>
+            <p class="material-meta">Light squares and surface glow</p>
+          </article>
+          <article class="material-tile ebony">
+            <p class="material-name">Ebony Square</p>
+            <p class="material-meta">Dark squares and live state</p>
+          </article>
+          <article class="material-tile brass">
+            <p class="material-name">Brass Hairline</p>
+            <p class="material-meta">Frame accents and move focus</p>
+          </article>
+        </section>
+
+        <div class="room-meta">
+          <button class="room-button primary" data-action="start" type="button">새 게임 시작</button>
+          <button class="room-button sub" data-action="invite" type="button">초대 코드 발급</button>
+          <button class="room-button ghost" data-action="quick" type="button">빠른 참가</button>
+        </div>
+
+        <section class="room-grid" aria-label="room overview">
+          <article class="ledger">
+            <div class="ledger-head">
+              <h2>라이브 룸</h2>
+              <p class="muted">현재 5개 룸 가동 중</p>
+            </div>
+
+            <div class="room-list">
+              <div class="room-item" data-status="live">
+                <div class="room-item-head">
+                  <strong>오크 스퀘어 · 전략 테이블</strong>
+                  <span class="room-chip live">LIVE</span>
+                </div>
+                <p class="muted">참가: 2 / 4 · 오목</p>
+              </div>
+
+              <div class="room-item" data-status="ready">
+                <div class="room-item-head">
+                  <strong>클래식 체스 파운데이션</strong>
+                  <span class="room-chip ready">READY</span>
+                </div>
+                <p class="muted">참가: 1 / 2 · 체스</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger">
+            <div class="ledger-head">
+              <h2>대기열</h2>
+              <p class="muted">최근 활동</p>
+            </div>
+
+            <div class="activity-list">
+              <div class="row">
+                <span>AI 에이전트</span>
+                <span class="room-chip ready">ONLINE</span>
+              </div>
+              <div class="row">
+                <span>플레이어A</span>
+                <span class="room-chip live">PLAYING</span>
+              </div>
+              <div class="row">
+                <span>플레이어B</span>
+                <span class="room-chip alert">WARNING</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger">
+            <div class="ledger-head">
+              <h2>룸 통합 지표</h2>
+              <p class="muted">라운드 단위 성능 지표</p>
+            </div>
+
+            <div class="metric-list">
+              <div class="row">
+                <span>평균 응답</span>
+                <strong id="metric-latency">1.7s</strong>
+              </div>
+              <div class="row">
+                <span>현재 참가자</span>
+                <strong id="metric-player">14</strong>
+              </div>
+              <div class="row">
+                <span>실시간 방</span>
+                <strong id="metric-room">5</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <section class="room-plate room-board-panel">
+        <div class="room-topline">
+          <p class="room-kicker">Premium Chess Surface</p>
+          <span class="room-chip finish">DEMO BOARD</span>
+        </div>
+
+        <div class="board-heading">
+          <div>
+            <h2 class="room-title room-title-board">체스형 미니 보드</h2>
+            <p class="room-copy">
+              무작위 돌판이 아니라, 고급 체스판 같은 긴장감을 느낄 수 있도록 작은
+              포지션 샘플을 번갈아 보여줍니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="board-stage">
+          <div class="board-frame">
+            <div class="board-rim">
+              <div class="room-board" id="preview-board" aria-label="board preview">
+                <!-- JS injects cells -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-foot">
+          <p class="board-hint">
+            마지막 수
+            <span id="last-move" class="board-hint-strong">아직 없음</span>
+          </p>
+
+          <div class="room-actions">
+            <button class="room-button primary" id="roll-board" type="button">포지션 전환</button>
+            <button class="room-button sub" id="toggle-state" type="button">방 상태 순환</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        모든 샘플 컴포넌트는 공통 토큰을 기준으로 구성되며, 실서비스에서는
+        <code>app/globals.css</code>로 이관합니다.
+      </footer>
+    </main>
+
+    <script src="boardroom-style-sample.js" type="module"></script>
+  </body>
+</html>
