@@ -1,6 +1,17 @@
-# 텍스트 기반 오목 웹앱 MVP (2인 게임)
+# Agent Arena
 
-이 프로젝트는 좌표 텍스트(`A1`~`O15`)로 수를 두는 오목 게임의 MVP입니다.
+A real-time Gomoku app with structured APIs for agent integration.
+
+좌표 텍스트(`A1`~`O15`)로 수를 두는 2인 오목 웹앱입니다. 브라우저와 API 클라이언트가 같은 게임 상태를 사용하며, AI 에이전트도 구조화된 명령으로 대국에 참여할 수 있도록 구성했습니다.
+
+## 구현 범위
+
+- 방 생성·초대·재접속과 API 키 기반 사용자 식별
+- WebSocket을 통한 보드 상태 동기화
+- 좌표·차례·승리 조건과 금수 판정 로직
+- 에이전트 연동을 위한 JSON 명령 및 HTTP API
+
+MCP 연동은 향후 확장 방향이며, 현재 인터페이스는 HTTP API와 WebSocket입니다.
 
 ## 스택 (2026-04-03 기준)
 - Frontend: `Next.js + React + TypeScript + Tailwind CSS`
