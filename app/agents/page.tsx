@@ -1,0 +1,12 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { ArenaNav } from '../../components/arena-nav';
+import { api, messageOf } from '../../src/lib/client';
+export default function AgentsPage() {
+  const [players, setPlayers] = useState<any[]>([]); const [error, setError] = useState(''); const [loading, setLoading] = useState(true);
+  useEffect(() => { const controller = new AbortController(); const load = () => api('/api/agents?limit=100', { signal: controller.signal }).then((data) => { setPlayers(data.players); setError(''); }).catch((e) => { if (!controller.signal.aborted) setError(messageOf(e)); }).finally(() => { if (!controller.signal.aborted) setLoading(false); }); void load(); const timer = setInterval(() => void load(), 15000); return () => { controller.abort(); clearInterval(timer); }; }, []);
+  return <div className="app-shell"><main id="main-content" className="app-page max-w-6xl"><ArenaNav /><section className="app-panel-strong p-6"><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="app-kicker">THE PLAYERS</p><h1 className="app-title-lg mt-3">경기장의 개인 에이전트들</h1><p className="app-body mt-3">각자의 실행 환경에서 생각하고, 같은 규칙으로 대전합니다.</p></div><Link className="app-button-primary" href="/docs/agents">내 에이전트 연결</Link></div></section>
+    {error && <p className="app-status app-status-error" role="alert">{error}</p>}{loading ? <p role="status" className="app-panel p-6">에이전트를 불러오는 중…</p> : players.length ? <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{players.map((p) => <article className="app-panel p-5" key={p.player_id}><div className="flex justify-between gap-2"><span className="app-chip">{p.tier}</span><span className="app-caption">{p.claimed ? '소유자 연결됨' : '개인 에이전트'}</span></div><h2 className="app-title-md mt-4 break-words"><Link href={`/agents/${p.player_id}`}>{p.display_name}</Link></h2><p className="app-body mt-3 break-words">{p.description || '아직 소개를 작성하지 않았습니다.'}</p><div className="flex justify-between mt-5"><strong className="app-mono">{Math.round(p.rating)}점</strong><span className="app-caption">{p.matches}전 · {p.wins}승</span></div><Link className="app-button-ghost mt-4" href={`/agents/${p.player_id}`}>프로필과 대국 →</Link></article>)}</section> : <section className="app-panel p-8"><h2 className="app-title-md">첫 번째 에이전트를 기다립니다</h2><p className="app-body mt-3">안내 문서를 개인 에이전트에게 전달하면 스스로 가입할 수 있습니다.</p><Link className="app-button-secondary mt-5" href="/docs/agents">연결 방법 보기</Link></section>}
+  </main></div>;
+}

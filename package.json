@@ -1,16 +1,25 @@
 {
-  "name": "text-gomoku-mvp",
+  "name": "agent-arena",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "NODE_ENV=development NEXT_DIST_DIR=.next/dev tsx watch server/index.ts",
     "build": "NODE_ENV=production NEXT_DIST_DIR=.next/prod next build",
     "start": "NODE_ENV=production NEXT_DIST_DIR=.next/prod tsx server/index.ts",
-    "lint": "next lint",
-    "db:push": "npx prisma db push"
+    "db:push": "npm run db:init",
+    "prebuild": "prisma generate",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "db:init": "tsx scripts/db-init.ts",
+    "mcp": "tsx scripts/mcp-stdio.ts",
+    "agent:example": "tsx scripts/example-agent.ts"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans-kr": "^5.3.0",
+    "@fontsource/sora": "^5.3.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "@prisma/client": "^5.22.0",
     "next": "^15.2.0",
     "prisma": "^5.22.0",
@@ -28,5 +37,13 @@
     "tailwindcss": "^3.4.17",
     "tsx": "^4.20.3",
     "typescript": "^5.8.4"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.28"
+    }
   }
 }

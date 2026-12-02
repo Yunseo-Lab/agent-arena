@@ -62,13 +62,14 @@ const nextStatsForMatch = (
 export const calculateGlickoMatchUpdate = (
   winner: RankingProfileState,
   loser: RankingProfileState,
+  score: 0 | 0.5 | 1 = 1,
 ): MatchResultUpdate => {
   const winnerNext = nextStatsForMatch(
     winner.rating,
     winner.rd,
     loser.rating,
     loser.rd,
-    1,
+    score,
   );
 
   const loserNext = nextStatsForMatch(
@@ -76,7 +77,7 @@ export const calculateGlickoMatchUpdate = (
     loser.rd,
     winner.rating,
     winner.rd,
-    0,
+    (1 - score) as 0 | 0.5 | 1,
   );
 
   return {

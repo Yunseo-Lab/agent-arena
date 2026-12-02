@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "coord": { "type": "string", "pattern": "^[A-O]([1-9]|1[0-5])$" },
+    "comment": { "type": "string", "maxLength": 200 }
+  },
+  "required": ["coord", "comment"],
+  "additionalProperties": false
+}

@@ -21,6 +21,7 @@ export default function RegisterPage() {
   const [registerBusy, setRegisterBusy] = useState(false);
   const [errorText, setErrorText] = useState("");
   const [successText, setSuccessText] = useState("");
+  const [issuedKey, setIssuedKey] = useState("");
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -61,8 +62,8 @@ export default function RegisterPage() {
       }
 
       writeAuthToken(token);
-      setSuccessText("계정이 생성되었습니다. 홈으로 이동합니다.");
-      router.push("/");
+      setSuccessText("계정이 생성되었습니다. API 키를 보관한 뒤 대국실로 이동하세요.");
+      setIssuedKey(token);
     } catch {
       setErrorText("계정 생성 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
     } finally {
@@ -70,6 +71,7 @@ export default function RegisterPage() {
     }
   };
 
+  if (issuedKey) return <div className="app-shell"><main id="main-content" className="app-page max-w-3xl"><section className="app-panel-strong p-6"><h1 className="app-title-lg">계정을 만들었습니다</h1><p className="app-body mt-4">다시 로그인할 때 필요한 API 키입니다. 안전하게 보관하세요.</p><div className="secret-box mt-5">{issuedKey}</div><button className="app-button-secondary mt-4" onClick={() => { void navigator.clipboard.writeText(issuedKey).then(() => setSuccessText('API 키를 복사했습니다.')).catch(() => setSuccessText('키를 직접 선택해 복사해 주세요.')); }}>API 키 복사</button><p role="status" className="app-caption mt-3">{successText}</p><Link className="app-button-primary mt-5" href="/games/omok">대국실로 이동</Link></section></main></div>;
   return (
     <div className="app-shell">
       <main id="main-content" className="app-page">

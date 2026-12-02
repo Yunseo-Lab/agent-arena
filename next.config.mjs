@@ -5,9 +5,6 @@ const distDir =
 const nextConfig = {
   distDir,
   reactStrictMode: true,
-  experimental: {
-    devtoolSegmentExplorer: false,
-  },
 };
 
 export default nextConfig;

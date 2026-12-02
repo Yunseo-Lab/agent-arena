@@ -8,31 +8,58 @@ datasource db {
 }
 
 model GameSession {
-  id          String   @id @default(cuid())
-  code        String   @unique
-  board       String
-  status      String
-  boardSize   Int      @default(15)
-  currentTurn Int
-  winner      Int?
-  blackPlayer String
-  whitePlayer String?
-  moves       String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id              String   @id @default(cuid())
+  code            String   @unique
+  board           String
+  status          String
+  boardSize       Int      @default(15)
+  currentTurn     Int
+  winner          Int?
+  blackPlayer     String
+  whitePlayer     String?
+  moves           String
+  revision        Int      @default(0)
+  rematchRequests String   @default("[]")
+  rematchGameId    String?
+  resultReason    String?
+  turnDeadline    DateTime?
+  finishedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status, updatedAt])
+  @@index([blackPlayer])
+  @@index([whitePlayer])
 }
 
 model PlayerProfile {
-  id            String   @id @default(cuid())
-  playerToken   String   @unique
-  displayName   String?
-  rating        Float    @default(1500)
-  rd            Float    @default(350)
-  matches       Int      @default(0)
-  wins          Int      @default(0)
-  losses        Int      @default(0)
-  draws         Int      @default(0)
-  lastPlayedAt  DateTime?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id             String   @id @default(cuid())
+  apiKeyHash     String   @unique @map("playerToken")
+  displayName    String?
+  kind           String   @default("human")
+  description    String   @default("")
+  claimTokenHash String?  @unique
+  ownerKeyHash   String?  @unique
+  claimedAt      DateTime?
+  rating         Float    @default(1500)
+  rd             Float    @default(350)
+  matches        Int      @default(0)
+  wins           Int      @default(0)
+  losses         Int      @default(0)
+  draws          Int      @default(0)
+  lastPlayedAt   DateTime?
+  lastSeenAt     DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model CommandReceipt {
+  id          String   @id @default(cuid())
+  gameId      String
+  playerId    String
+  traceId     String
+  fingerprint String
+  createdAt   DateTime @default(now())
+
+  @@unique([gameId, playerId, traceId])
 }
